@@ -1,0 +1,1938 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shake Heaven | Taste That Hits Different</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Sans:wght@300;400;500;600&family=Abril+Fatface&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --cream: #FFF8F0;
+            --warm-white: #FFFDF9;
+            --chocolate: #3D1A00;
+            --cocoa: #6B3A2A;
+            --caramel: #C97B3A;
+            --gold: #E8A83A;
+            --blush: #F4C5A0;
+            --berry: #8B1A4A;
+            --dark: #1A0A00;
+            --text-body: #4A2800;
+            --glass: rgba(255, 248, 240, 0.08);
+            --shadow-warm: 0 20px 60px rgba(61, 26, 0, 0.25);
+        }
+
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--chocolate);
+            color: var(--cream);
+            overflow-x: hidden;
+            cursor: none;
+        }
+
+        /* ─── CUSTOM CURSOR ─── */
+        .cursor {
+            width: 14px;
+            height: 14px;
+            background: var(--gold);
+            border-radius: 50%;
+            position: fixed;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: 9999;
+            transform: translate(-50%, -50%);
+            transition: transform 0.1s ease, width 0.3s, height 0.3s, background 0.3s;
+            mix-blend-mode: screen;
+        }
+
+        .cursor-ring {
+            width: 40px;
+            height: 40px;
+            border: 1.5px solid var(--caramel);
+            border-radius: 50%;
+            position: fixed;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: 9998;
+            transform: translate(-50%, -50%);
+            transition: transform 0.25s ease, width 0.3s, height 0.3s;
+            opacity: 0.6;
+        }
+
+        /* ─── NOISE OVERLAY ─── */
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+            pointer-events: none;
+            z-index: 1;
+            opacity: 0.35;
+        }
+
+        /* ─── NAV ─── */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 100;
+            padding: 1.2rem 4rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: linear-gradient(to bottom, rgba(26, 10, 0, 0.9) 0%, transparent 100%);
+            backdrop-filter: blur(8px);
+            transition: all 0.4s;
+        }
+
+        nav.scrolled {
+            background: rgba(26, 10, 0, 0.97);
+            padding: 0.9rem 4rem;
+        }
+
+        .nav-logo {
+            font-family: 'Abril Fatface', serif;
+            font-size: 1.8rem;
+            color: var(--gold);
+            letter-spacing: 0.02em;
+        }
+
+        .nav-logo span {
+            color: var(--blush);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--cream);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            opacity: 0.85;
+            transition: opacity 0.2s, color 0.2s;
+        }
+
+        .nav-links a:hover {
+            opacity: 1;
+            color: var(--gold);
+        }
+
+        .nav-cta {
+            background: var(--gold);
+            color: var(--dark);
+            padding: 0.6rem 1.6rem;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            text-decoration: none;
+            letter-spacing: 0.05em;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .nav-cta:hover {
+            background: var(--caramel);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(232, 168, 58, 0.4);
+        }
+
+        /* ─── HERO ─── */
+        #hero {
+            min-height: 100vh;
+            position: relative;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            background-image: url('https://images.unsplash.com/photo-1572490122747-3968b75cc699?w=1800&q=80');
+            background-size: cover;
+            background-position: center;
+            transform: scale(1.08);
+            animation: heroZoom 20s ease-in-out infinite alternate;
+        }
+
+        @keyframes heroZoom {
+            from {
+                transform: scale(1.08);
+            }
+
+            to {
+                transform: scale(1.15);
+            }
+        }
+
+        .hero-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(26, 10, 0, 0.85) 0%, rgba(61, 26, 0, 0.6) 50%, rgba(107, 58, 42, 0.4) 100%);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            padding: 0 4rem;
+            max-width: 900px;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(232, 168, 58, 0.15);
+            border: 1px solid rgba(232, 168, 58, 0.4);
+            padding: 0.4rem 1.2rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 2rem;
+            animation: fadeInUp 1s ease both;
+        }
+
+        .hero-badge::before {
+            content: '✦';
+            font-size: 0.6rem;
+        }
+
+        .hero-h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(4rem, 9vw, 9rem);
+            font-weight: 900;
+            line-height: 0.92;
+            margin-bottom: 1.5rem;
+            animation: fadeInUp 1s 0.2s ease both;
+        }
+
+        .hero-h1 em {
+            font-style: italic;
+            color: var(--gold);
+            display: block;
+        }
+
+        .hero-tagline {
+            font-size: 1.25rem;
+            font-weight: 300;
+            opacity: 0.85;
+            max-width: 500px;
+            line-height: 1.6;
+            margin-bottom: 3rem;
+            animation: fadeInUp 1s 0.4s ease both;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 1.2rem;
+            align-items: center;
+            animation: fadeInUp 1s 0.6s ease both;
+        }
+
+        .btn-primary {
+            background: var(--gold);
+            color: var(--dark);
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1rem;
+            text-decoration: none;
+            letter-spacing: 0.04em;
+            transition: all 0.35s;
+            box-shadow: 0 8px 30px rgba(232, 168, 58, 0.35);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 16px 40px rgba(232, 168, 58, 0.5);
+            background: #F5B840;
+        }
+
+        .btn-outline {
+            border: 1.5px solid rgba(255, 248, 240, 0.5);
+            color: var(--cream);
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            font-weight: 500;
+            font-size: 1rem;
+            text-decoration: none;
+            transition: all 0.35s;
+            letter-spacing: 0.04em;
+        }
+
+        .btn-outline:hover {
+            border-color: var(--gold);
+            color: var(--gold);
+            background: rgba(232, 168, 58, 0.08);
+        }
+
+        .hero-offer {
+            position: absolute;
+            right: 5rem;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 2;
+            animation: floatOffer 6s ease-in-out infinite;
+        }
+
+        @keyframes floatOffer {
+
+            0%,
+            100% {
+                transform: translateY(-50%) rotate(-3deg);
+            }
+
+            50% {
+                transform: translateY(calc(-50% - 12px)) rotate(3deg);
+            }
+        }
+
+        .offer-circle {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: conic-gradient(var(--gold), var(--caramel), var(--berry), var(--gold));
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 80px rgba(232, 168, 58, 0.5), 0 0 120px rgba(232, 168, 58, 0.2);
+            animation: spinSlow 12s linear infinite;
+        }
+
+        @keyframes spinSlow {
+            to {
+                filter: hue-rotate(30deg);
+            }
+        }
+
+        .offer-circle-inner {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            background: var(--chocolate);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            gap: 0.2rem;
+        }
+
+        .offer-label {
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            color: var(--blush);
+        }
+
+        .offer-big {
+            font-family: 'Abril Fatface', serif;
+            font-size: 1.8rem;
+            color: var(--gold);
+            line-height: 1;
+        }
+
+        .offer-sub {
+            font-size: 0.75rem;
+            color: var(--cream);
+            opacity: 0.8;
+        }
+
+        /* ─── FLOATING ELEMENTS ─── */
+        .float-el {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            pointer-events: none;
+            z-index: 1;
+            animation: blobFloat 10s ease-in-out infinite;
+        }
+
+        .float-el-1 {
+            width: 500px;
+            height: 500px;
+            background: rgba(201, 123, 58, 0.15);
+            bottom: -100px;
+            right: -100px;
+        }
+
+        .float-el-2 {
+            width: 300px;
+            height: 300px;
+            background: rgba(139, 26, 74, 0.15);
+            top: 200px;
+            left: -50px;
+            animation-delay: -4s;
+        }
+
+        @keyframes blobFloat {
+
+            0%,
+            100% {
+                transform: translate(0, 0) scale(1);
+            }
+
+            50% {
+                transform: translate(30px, -30px) scale(1.05);
+            }
+        }
+
+        /* ─── MARQUEE ─── */
+        .marquee-section {
+            padding: 1.2rem 0;
+            background: var(--gold);
+            overflow: hidden;
+            position: relative;
+            z-index: 2;
+        }
+
+        .marquee-track {
+            display: flex;
+            gap: 3rem;
+            animation: marqueeScroll 18s linear infinite;
+            width: max-content;
+        }
+
+        .marquee-section:hover .marquee-track {
+            animation-play-state: paused;
+        }
+
+        @keyframes marqueeScroll {
+            to {
+                transform: translateX(-50%);
+            }
+        }
+
+        .marquee-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--chocolate);
+            white-space: nowrap;
+        }
+
+        .marquee-item span {
+            opacity: 0.5;
+            font-size: 0.6rem;
+        }
+
+        /* ─── SECTIONS COMMON ─── */
+        section {
+            position: relative;
+            z-index: 2;
+        }
+
+        .section-label {
+            display: inline-block;
+            font-size: 0.75rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 1rem;
+        }
+
+        .section-label::before {
+            content: '— ';
+        }
+
+        /* ─── ABOUT ─── */
+        #about {
+            padding: 8rem 4rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6rem;
+            align-items: center;
+            background: linear-gradient(180deg, var(--chocolate) 0%, #2A1000 100%);
+        }
+
+        .about-images {
+            position: relative;
+            height: 600px;
+        }
+
+        .about-img-main {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 75%;
+            height: 80%;
+            border-radius: 20px 20px 20px 60px;
+            overflow: hidden;
+            box-shadow: var(--shadow-warm);
+        }
+
+        .about-img-main img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.8s ease;
+        }
+
+        .about-img-main:hover img {
+            transform: scale(1.05);
+        }
+
+        .about-img-accent {
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 55%;
+            height: 55%;
+            border-radius: 60px 20px 20px 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow-warm);
+            border: 4px solid var(--chocolate);
+        }
+
+        .about-img-accent img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .about-stats {
+            position: absolute;
+            bottom: 60px;
+            left: 30px;
+            background: var(--gold);
+            color: var(--dark);
+            padding: 1.2rem 1.8rem;
+            border-radius: 16px;
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.3);
+            z-index: 3;
+        }
+
+        .stat-num {
+            font-family: 'Abril Fatface', serif;
+            font-size: 2.5rem;
+            line-height: 1;
+        }
+
+        .stat-label {
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            opacity: 0.7;
+        }
+
+        .about-text h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.5rem, 4vw, 4rem);
+            line-height: 1.1;
+            margin-bottom: 1.8rem;
+        }
+
+        .about-text p {
+            font-size: 1.05rem;
+            line-height: 1.8;
+            opacity: 0.8;
+            margin-bottom: 2rem;
+        }
+
+        .about-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+        }
+
+        .pill {
+            padding: 0.5rem 1.2rem;
+            border-radius: 50px;
+            border: 1px solid rgba(232, 168, 58, 0.3);
+            font-size: 0.85rem;
+            color: var(--blush);
+            background: rgba(232, 168, 58, 0.06);
+        }
+
+        /* ─── MENU ─── */
+        #menu {
+            padding: 8rem 4rem;
+            background: #1E0D00;
+        }
+
+        .menu-header {
+            text-align: center;
+            margin-bottom: 5rem;
+        }
+
+        .menu-header h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(3rem, 5vw, 5.5rem);
+            font-weight: 900;
+            line-height: 1.05;
+        }
+
+        .menu-header h2 em {
+            font-style: italic;
+            color: var(--gold);
+        }
+
+        .menu-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 0.8rem;
+            margin-bottom: 3.5rem;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            padding: 0.65rem 1.8rem;
+            border-radius: 50px;
+            border: 1.5px solid rgba(255, 248, 240, 0.2);
+            background: transparent;
+            color: var(--cream);
+            font-size: 0.9rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: 'DM Sans', sans-serif;
+        }
+
+        .tab-btn:hover,
+        .tab-btn.active {
+            background: var(--gold);
+            color: var(--dark);
+            border-color: var(--gold);
+            font-weight: 700;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .menu-card {
+            background: linear-gradient(145deg, rgba(61, 26, 0, 0.8), rgba(42, 16, 0, 0.9));
+            border: 1px solid rgba(232, 168, 58, 0.1);
+            border-radius: 24px;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+            position: relative;
+        }
+
+        .menu-card:hover {
+            transform: translateY(-10px) scale(1.01);
+            border-color: rgba(232, 168, 58, 0.4);
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.4), 0 0 40px rgba(232, 168, 58, 0.1);
+        }
+
+        .card-img {
+            height: 220px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .card-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .menu-card:hover .card-img img {
+            transform: scale(1.1);
+        }
+
+        .card-badge {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background: var(--gold);
+            color: var(--dark);
+            font-size: 0.7rem;
+            font-weight: 700;
+            padding: 0.3rem 0.8rem;
+            border-radius: 50px;
+            letter-spacing: 0.05em;
+        }
+
+        .card-body {
+            padding: 1.6rem;
+        }
+
+        .card-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .card-desc {
+            font-size: 0.88rem;
+            opacity: 0.65;
+            line-height: 1.6;
+            margin-bottom: 1.2rem;
+        }
+
+        .card-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .card-price {
+            font-family: 'Abril Fatface', serif;
+            font-size: 1.5rem;
+            color: var(--gold);
+        }
+
+        .card-order {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: var(--gold);
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 1.1rem;
+            color: var(--dark);
+        }
+
+        .card-order:hover {
+            transform: scale(1.15) rotate(10deg);
+            background: #F5B840;
+        }
+
+        /* ─── GALLERY ─── */
+        #gallery {
+            padding: 8rem 0;
+            background: var(--chocolate);
+        }
+
+        .gallery-header {
+            padding: 0 4rem;
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .gallery-header h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.5rem, 4vw, 4.5rem);
+            font-weight: 900;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            grid-template-rows: repeat(2, 260px);
+            gap: 0.6rem;
+            padding: 0 0.6rem;
+        }
+
+        .gal-item {
+            overflow: hidden;
+            position: relative;
+            border-radius: 12px;
+        }
+
+        .gal-item:nth-child(1) {
+            grid-column: span 2;
+            grid-row: span 2;
+            border-radius: 20px;
+        }
+
+        .gal-item:nth-child(4) {
+            grid-column: span 2;
+        }
+
+        .gal-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease, filter 0.4s;
+        }
+
+        .gal-item:hover img {
+            transform: scale(1.08);
+            filter: brightness(1.1) saturate(1.2);
+        }
+
+        .gal-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(26, 10, 0, 0.7) 0%, transparent 60%);
+            opacity: 0;
+            transition: opacity 0.4s;
+            display: flex;
+            align-items: flex-end;
+            padding: 1.2rem;
+        }
+
+        .gal-item:hover .gal-overlay {
+            opacity: 1;
+        }
+
+        .gal-overlay span {
+            font-family: 'Playfair Display', serif;
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--gold);
+        }
+
+        /* ─── OFFER BANNER ─── */
+        #offer {
+            padding: 6rem 4rem;
+            background: linear-gradient(135deg, #8B1A4A 0%, #6B3A2A 40%, #3D1A00 100%);
+            position: relative;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        #offer::before {
+            content: 'BUY 1 GET 1';
+            position: absolute;
+            right: -60px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-family: 'Abril Fatface', serif;
+            font-size: 12rem;
+            opacity: 0.05;
+            white-space: nowrap;
+            pointer-events: none;
+            color: var(--cream);
+        }
+
+        .offer-content {
+            position: relative;
+            z-index: 2;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .offer-eyebrow {
+            font-size: 0.85rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 1.2rem;
+        }
+
+        .offer-headline {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(3rem, 6vw, 6rem);
+            font-weight: 900;
+            line-height: 1;
+            margin-bottom: 1.5rem;
+        }
+
+        .offer-headline em {
+            color: var(--gold);
+            font-style: italic;
+        }
+
+        .offer-desc {
+            font-size: 1.1rem;
+            opacity: 0.85;
+            line-height: 1.7;
+            margin-bottom: 3rem;
+        }
+
+        .offer-timer {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .timer-box {
+            background: rgba(255, 248, 240, 0.1);
+            border: 1px solid rgba(255, 248, 240, 0.2);
+            padding: 1rem 1.5rem;
+            border-radius: 16px;
+            min-width: 80px;
+            backdrop-filter: blur(8px);
+        }
+
+        .timer-num {
+            font-family: 'Abril Fatface', serif;
+            font-size: 2.5rem;
+            line-height: 1;
+            color: var(--gold);
+        }
+
+        .timer-label {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            opacity: 0.6;
+        }
+
+        /* ─── TESTIMONIALS ─── */
+        #reviews {
+            padding: 8rem 4rem;
+            background: #170800;
+        }
+
+        .reviews-header {
+            text-align: center;
+            margin-bottom: 5rem;
+        }
+
+        .reviews-header h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.5rem, 4vw, 4rem);
+            font-weight: 900;
+        }
+
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+
+        .review-card {
+            background: linear-gradient(145deg, rgba(61, 26, 0, 0.6), rgba(30, 13, 0, 0.8));
+            border: 1px solid rgba(232, 168, 58, 0.12);
+            border-radius: 20px;
+            padding: 2.2rem;
+            position: relative;
+            transition: all 0.35s;
+        }
+
+        .review-card:hover {
+            border-color: rgba(232, 168, 58, 0.35);
+            transform: translateY(-5px);
+        }
+
+        .review-card::before {
+            content: '"';
+            position: absolute;
+            top: -10px;
+            left: 24px;
+            font-family: 'Playfair Display', serif;
+            font-size: 6rem;
+            color: var(--gold);
+            opacity: 0.25;
+            line-height: 1;
+        }
+
+        .stars {
+            color: var(--gold);
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+            letter-spacing: 0.1em;
+        }
+
+        .review-text {
+            font-size: 1rem;
+            line-height: 1.75;
+            opacity: 0.85;
+            margin-bottom: 1.5rem;
+            font-style: italic;
+        }
+
+        .reviewer {
+            display: flex;
+            align-items: center;
+            gap: 0.9rem;
+        }
+
+        .reviewer-img {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: var(--caramel);
+            overflow: hidden;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Abril Fatface', serif;
+            font-size: 1.2rem;
+            color: var(--dark);
+        }
+
+        .reviewer-name {
+            font-weight: 700;
+            font-size: 0.95rem;
+        }
+
+        .reviewer-tag {
+            font-size: 0.78rem;
+            opacity: 0.55;
+        }
+
+        /* ─── LOCATION ─── */
+        #location {
+            padding: 8rem 4rem;
+            background: #1A0A00;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 5rem;
+            align-items: center;
+        }
+
+        .location-text .section-label {
+            margin-bottom: 1.2rem;
+        }
+
+        .location-text h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2rem, 3.5vw, 3.5rem);
+            font-weight: 700;
+            margin-bottom: 2rem;
+            line-height: 1.2;
+        }
+
+        .location-items {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .location-item {
+            display: flex;
+            gap: 1.2rem;
+            align-items: flex-start;
+        }
+
+        .location-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            background: rgba(232, 168, 58, 0.12);
+            border: 1px solid rgba(232, 168, 58, 0.25);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .location-item-text {
+            font-size: 0.95rem;
+            line-height: 1.6;
+            opacity: 0.85;
+        }
+
+        .location-item-text strong {
+            display: block;
+            color: var(--gold);
+            font-size: 0.8rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            margin-bottom: 0.2rem;
+            opacity: 1;
+        }
+
+        .location-map {
+            border-radius: 24px;
+            overflow: hidden;
+            border: 1px solid rgba(232, 168, 58, 0.2);
+            box-shadow: var(--shadow-warm);
+            height: 420px;
+            position: relative;
+        }
+
+        .location-map img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .map-pin {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .map-pin-dot {
+            width: 20px;
+            height: 20px;
+            background: var(--gold);
+            border-radius: 50%;
+            border: 3px solid white;
+            box-shadow: 0 0 0 6px rgba(232, 168, 58, 0.3);
+            animation: mapPulse 2s ease-in-out infinite;
+        }
+
+        @keyframes mapPulse {
+
+            0%,
+            100% {
+                box-shadow: 0 0 0 6px rgba(232, 168, 58, 0.3);
+            }
+
+            50% {
+                box-shadow: 0 0 0 14px rgba(232, 168, 58, 0.1);
+            }
+        }
+
+        .map-pin-label {
+            margin-top: 0.4rem;
+            background: var(--gold);
+            color: var(--dark);
+            font-weight: 700;
+            font-size: 0.8rem;
+            padding: 0.3rem 0.8rem;
+            border-radius: 8px;
+            white-space: nowrap;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+        }
+
+        /* ─── FOOTER ─── */
+        footer {
+            background: var(--dark);
+            padding: 5rem 4rem 2rem;
+        }
+
+        .footer-top {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 4rem;
+            margin-bottom: 4rem;
+        }
+
+        .footer-brand .nav-logo {
+            display: block;
+            font-size: 2.2rem;
+            margin-bottom: 1.2rem;
+        }
+
+        .footer-brand p {
+            font-size: 0.9rem;
+            line-height: 1.7;
+            opacity: 0.65;
+            max-width: 320px;
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .social-btn {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            border: 1px solid rgba(255, 248, 240, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--cream);
+            text-decoration: none;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        .social-btn:hover {
+            border-color: var(--gold);
+            color: var(--gold);
+            background: rgba(232, 168, 58, 0.1);
+        }
+
+        .footer-col h4 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+            color: var(--gold);
+        }
+
+        .footer-col ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+        }
+
+        .footer-col li a {
+            color: var(--cream);
+            text-decoration: none;
+            font-size: 0.9rem;
+            opacity: 0.65;
+            transition: opacity 0.2s, color 0.2s;
+        }
+
+        .footer-col li a:hover {
+            opacity: 1;
+            color: var(--gold);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 248, 240, 0.08);
+            padding-top: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .footer-bottom p {
+            font-size: 0.85rem;
+            opacity: 0.45;
+        }
+
+        /* ─── ANIMATIONS ─── */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .reveal-left {
+            opacity: 0;
+            transform: translateX(-40px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .reveal-left.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .reveal-right {
+            opacity: 0;
+            transform: translateX(40px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .reveal-right.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        /* ─── RESPONSIVE ─── */
+        @media (max-width: 900px) {
+            nav {
+                padding: 1rem 2rem;
+            }
+
+            nav.scrolled {
+                padding: 0.8rem 2rem;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            #hero .hero-content {
+                padding: 0 2rem;
+            }
+
+            .hero-offer {
+                display: none;
+            }
+
+            #about,
+            #location {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+                padding: 5rem 2rem;
+            }
+
+            .about-images {
+                height: 400px;
+            }
+
+            #menu,
+            #gallery,
+            #reviews,
+            #offer {
+                padding: 5rem 2rem;
+            }
+
+            .reviews-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .gallery-grid {
+                grid-template-columns: repeat(2, 1fr);
+                grid-template-rows: auto;
+            }
+
+            .gal-item:nth-child(1) {
+                grid-column: span 2;
+            }
+
+            .footer-top {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
+            }
+        }
+
+        /* ─── SCROLLBAR ─── */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--dark);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--caramel);
+            border-radius: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- CURSOR -->
+    <div class="cursor" id="cursor"></div>
+    <div class="cursor-ring" id="cursorRing"></div>
+
+    <!-- NAV -->
+    <nav id="navbar">
+        <div class="nav-logo">Shake<span>Heaven</span></div>
+        <ul class="nav-links">
+            <li><a href="#about">About</a></li>
+            <li><a href="#menu">Menu</a></li>
+            <li><a href="#gallery">Gallery</a></li>
+            <li><a href="#offer">Offers</a></li>
+            <li><a href="#location">Find Us</a></li>
+        </ul>
+        <a href="tel:+919426372521" class="nav-cta">📞 Order Now</a>
+    </nav>
+
+    <!-- HERO -->
+    <section id="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-overlay"></div>
+        <div class="float-el float-el-1"></div>
+        <div class="float-el float-el-2"></div>
+
+        <div class="hero-content">
+            <div class="hero-badge">Open Daily · 11:30 AM – Midnight · Rajkot</div>
+            <h1 class="hero-h1">
+                Shake<br>
+                <em>Heaven</em>
+            </h1>
+            <p class="hero-tagline">Taste That Hits Different. Rich, creamy shakes and indulgent desserts crafted for
+                the fearlessly sweet.</p>
+            <div class="hero-actions">
+                <a href="#menu" class="btn-primary">Explore Menu</a>
+                <a href="#location" class="btn-outline">Find Us →</a>
+            </div>
+        </div>
+
+        <div class="hero-offer">
+            <div class="offer-circle">
+                <div class="offer-circle-inner">
+                    <span class="offer-label">Limited Offer</span>
+                    <span class="offer-big">BUY 1<br>GET 1</span>
+                    <span class="offer-sub">FREE 🎉</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MARQUEE -->
+    <div class="marquee-section">
+        <div class="marquee-track" id="marqueeTrack">
+            <div class="marquee-item">Chocolate Overload <span>✦</span></div>
+            <div class="marquee-item">Oreo Blast <span>✦</span></div>
+            <div class="marquee-item">KitKat Shake <span>✦</span></div>
+            <div class="marquee-item">Mango Fresh <span>✦</span></div>
+            <div class="marquee-item">Strawberry Delight <span>✦</span></div>
+            <div class="marquee-item">Cold Coffee <span>✦</span></div>
+            <div class="marquee-item">Brownie Sundae <span>✦</span></div>
+            <div class="marquee-item">Ice Cream Sundae <span>✦</span></div>
+            <div class="marquee-item">Chocolate Overload <span>✦</span></div>
+            <div class="marquee-item">Oreo Blast <span>✦</span></div>
+            <div class="marquee-item">KitKat Shake <span>✦</span></div>
+            <div class="marquee-item">Mango Fresh <span>✦</span></div>
+            <div class="marquee-item">Strawberry Delight <span>✦</span></div>
+            <div class="marquee-item">Cold Coffee <span>✦</span></div>
+            <div class="marquee-item">Brownie Sundae <span>✦</span></div>
+            <div class="marquee-item">Ice Cream Sundae <span>✦</span></div>
+        </div>
+    </div>
+
+    <!-- ABOUT -->
+    <section id="about">
+        <div class="about-images reveal-left">
+            <div class="about-img-main">
+                <img src="https://hips.hearstapps.com/hmg-prod/images/chocolate-milkshake-recipe-1-646bab2395e1f.jpg"
+                    alt="Shake Heaven desserts">
+            </div>
+            <div class="about-img-accent">
+                <img src="https://images.unsplash.com/photo-1563805042-7684c019e1cb?w=600&q=80" alt="Creamy shakes">
+            </div>
+            <div class="about-stats">
+                <div class="stat-num">500+</div>
+                <div class="stat-label">Shakes Served Daily</div>
+            </div>
+        </div>
+        <div class="about-text reveal-right">
+            <span class="section-label">Who We Are</span>
+            <h2>Rajkot's Most Beloved <em>Dessert</em> Destination</h2>
+            <p>Shake Heaven is where cravings meet their match. Tucked on Yagnik Road, Rajkot, we serve rich, creamy
+                shakes and desserts that leave you speechless. Whether you're here with friends, a date, or just
+                following your sweet tooth — we've got you.</p>
+            <p>Every shake is made fresh, every dessert crafted with care. We don't do average. We do Heaven.</p>
+            <div class="about-pills">
+                <span class="pill">🍫 Premium Ingredients</span>
+                <span class="pill">🕐 Open Till Midnight</span>
+                <span class="pill">❤️ Made with Love</span>
+                <span class="pill">🏆 Rajkot's #1 Shake Shop</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- MENU -->
+
+    <section id="menu">
+        <div class="menu-header reveal">
+            <span class="section-label">What We Serve</span>
+            <h2>Our <em>Sinful</em><br>Menu</h2>
+        </div>
+        <div class="menu-tabs reveal">
+            <button class="tab-btn active" onclick="filterMenu('all')">All</button>
+            <button class="tab-btn" onclick="filterMenu('shakes')">Shakes</button>
+            <button class="tab-btn" onclick="filterMenu('desserts')">Desserts</button>
+            <button class="tab-btn" onclick="filterMenu('specials')">Specials</button>
+        </div>
+        <div class="menu-grid" id="menuGrid">
+
+            <div class="menu-card reveal" data-cat="shakes">
+                <div class="card-img">
+                    <img src="https://images.unsplash.com/photo-1572490122747-3968b75cc699?w=600&q=80"
+                        alt="Chocolate Overload Shake">
+                    <div class="card-badge">🔥 Bestseller</div>
+                </div>
+                <div class="card-body">
+                    <div class="card-title">Chocolate Overload Shake</div>
+                    <div class="card-desc">Triple chocolate madness — cocoa base, chocolate sauce drizzle, and a
+                        mountain of whipped cream.</div>
+                    <div class="card-footer">
+                        <span class="card-price">₹200</span>
+                        <!-- <button class="card-order" title="Order Now">+</button> -->
+                    </div>
+                </div>
+            </div>
+
+            <div class="menu-card reveal" data-cat="shakes" style="transition-delay:0.1s">
+                <div class="card-img">
+                    <img src="https://static.vecteezy.com/system/resources/previews/041/909/529/large_2x/oreo-milkshake-with-oreo-biscuits-almond-served-in-glass-side-view-on-wooden-table-morning-meal-photo.jpg"
+                        alt="Oreo Blast Shake">
+                    <div class="card-badge">⭐ Fan Fav</div>
+                </div>
+                <div class="card-body">
+                    <div class="card-title">Oreo Blast Shake</div>
+                    <div class="card-desc">Crushed Oreos blended into creamy vanilla — chunky, indulgent, and utterly
+                        addictive.</div>
+                    <div class="card-footer">
+                        <span class="card-price">₹199</span>
+                        <!-- <button class="card-order" title="Order Now">+</button> -->
+                    </div>
+                </div>
+            </div>
+
+            <div class="menu-card reveal" data-cat="shakes" style="transition-delay:0.2s">
+                <div class="card-img">
+                    <img src="https://images.unsplash.com/photo-1541658016709-82535e94bc69?w=600&q=80"
+                        alt="KitKat Shake">
+                </div>
+                <div class="card-body">
+                    <div class="card-title">KitKat Shake</div>
+                    <div class="card-desc">Crispy KitKat fingers blended with smooth cream — a break worth taking.</div>
+                    <div class="card-footer">
+                        <span class="card-price">₹199</span>
+                        <!-- <button class="card-order" title="Order Now">+</button> -->
+                    </div>
+                </div>
+            </div>
+
+            <div class="menu-card reveal" data-cat="shakes specials" style="transition-delay:0.3s">
+                <div class="card-img">
+                    <img src="https://www.indianhealthyrecipes.com/wp-content/uploads/2021/04/mango-milkshake-recipe.jpg"
+                        alt="Mango Fresh Shake">
+                    <div class="card-badge">🌿 Seasonal</div>
+                </div>
+                <div class="card-body">
+                    <div class="card-title">Mango Fresh Shake</div>
+                    <div class="card-desc">Alphonso mango puree swirled into thick cream — sunshine in a glass.</div>
+                    <div class="card-footer">
+                        <span class="card-price">₹179</span>
+                        <!-- <button class="card-order" title="Order Now">+</button> -->
+                    </div>
+                </div>
+            </div>
+
+            <div class="menu-card reveal" data-cat="shakes" style="transition-delay:0.4s">
+                <div class="card-img">
+                    <img src="https://images.unsplash.com/photo-1579954115545-a95591f28bfc?fm=jpg&q=60&w=3000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8c3RyYXdiZXJyeSUyMG1pbGtzaGFrZXxlbnwwfHwwfHx8MA%3D%3D"
+                        alt=" Strawberry Delight Shake">
+                </div>
+                <div class="card-body">
+                    <div class="card-title">Strawberry Delight Shake</div>
+                    <div class="card-desc">Fresh strawberry flavours blended with cream — sweet, tangy, and dreamy.
+                    </div>
+                    <div class="card-footer">
+                        <span class="card-price">₹169</span>
+                        <!-- <button class="card-order" title="Order Now">+</button> -->
+                    </div>
+                </div>
+            </div>
+
+            <div class="menu-card reveal" data-cat="shakes specials" style="transition-delay:0.5s">
+                <div class="card-img">
+                    <img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=600&q=80"
+                        alt="Cold Coffee">
+                    <div class="card-badge">☕ Must Try</div>
+                </div>
+                <div class="card-body">
+                    <div class="card-title">Cold Coffee</div>
+                    <div class="card-desc">Bold espresso chilled with milk and ice cream — the perfect midnight fuel.
+                    </div>
+                    <div class="card-footer">
+                        <span class="card-price">₹149</span>
+                        <!-- <button class="card-order" title="Order Now">+</button> -->
+                    </div>
+                </div>
+            </div>
+
+            <div class="menu-card reveal" data-cat="desserts specials" style="transition-delay:0.6s">
+                <div class="card-img">
+                    <img src="https://images.unsplash.com/photo-1564355808539-22fda35bed7e?w=600&q=80"
+                        alt="Brownie with Ice Cream">
+                    <div class="card-badge">🏅 Premium</div>
+                </div>
+                <div class="card-body">
+                    <div class="card-title">Brownie with Ice Cream</div>
+                    <div class="card-desc">Warm, fudgy chocolate brownie topped with two scoops of vanilla — hot meets
+                        cold.</div>
+                    <div class="card-footer">
+                        <span class="card-price">₹229</span>
+                        <!-- <button class="card-order" title="Order Now">+</button> -->
+                    </div>
+                </div>
+            </div>
+
+            <div class="menu-card reveal" data-cat="desserts" style="transition-delay:0.7s">
+                <div class="card-img">
+                    <img src="https://images.unsplash.com/photo-1557142046-c704a3adf364?w=600&q=80"
+                        alt="Ice Cream Sundae">
+                </div>
+                <div class="card-body">
+                    <div class="card-title">Ice Cream Sundae</div>
+                    <div class="card-desc">Layered scoops with caramel, fudge, and whipped cream — the classic done
+                        right.</div>
+                    <div class="card-footer">
+                        <span class="card-price">₹199</span>
+                        <!-- <button class="card-order" title="Order Now">+</button> -->
+                    </div>
+                </div>
+            </div>
+
+            <div class="menu-card reveal" data-cat="shakes specials" style="transition-delay:0.8s">
+                <div class="card-img">
+                    <img src="https://images.unsplash.com/photo-1600718374662-0483d2b9da44?w=600&q=80"
+                        alt="Dry Fruit Milkshake">
+                    <div class="card-badge">💪 Rich</div>
+                </div>
+                <div class="card-body">
+                    <div class="card-title">Dry Fruit Milkshake</div>
+                    <div class="card-desc">Loaded with almonds, cashews, and dates — thick, nutritious, and royal in
+                        taste.</div>
+                    <div class="card-footer">
+                        <span class="card-price">₹219</span>
+                        <!-- <button class="card-order" title="Order Now">+</button> -->
+                    </div>
+                </div>
+            </div>
+
+            <div class="menu-card reveal" data-cat="desserts specials" style="transition-delay:0.9s">
+                <div class="card-img">
+                    <img src="https://images.unsplash.com/photo-1488477181946-6428a0291777?w=600&q=80"
+                        alt="Strawberry Bowl">
+                    <div class="card-badge">🍓 Fresh</div>
+                </div>
+                <div class="card-body">
+                    <div class="card-title">Strawberry Bowl</div>
+                    <div class="card-desc">Fresh strawberries topped with cream, nuts, and syrup — light, juicy, and
+                        refreshing.</div>
+                    <div class="card-footer">
+                        <span class="card-price">₹189</span>
+                        <!-- <button class="card-order" title="Order Now">+</button> -->
+                    </div>
+                </div>
+            </div>
+
+            <div class="menu-card reveal" data-cat="shakes" style="transition-delay:1s">
+                <div class="card-img">
+                    <img src="https://images.unsplash.com/photo-1570197788417-0e82375c9371?w=600&q=80"
+                        alt="Banana Caramel Shake">
+                </div>
+                <div class="card-body">
+                    <div class="card-title">Banana Caramel Shake</div>
+                    <div class="card-desc">Ripe bananas blended with rich caramel and cream — smooth, sweet, and
+                        filling.</div>
+                    <div class="card-footer">
+                        <span class="card-price">₹179</span>
+                        <!-- <button class="card-order" title="Order Now">+</button> -->
+                    </div>
+                </div>
+            </div>
+
+            <div class="menu-card reveal" data-cat="desserts" style="transition-delay:1.1s">
+                <div class="card-img">
+                    <img src="https://images.unsplash.com/photo-1519915028121-7d3463d20b13?w=600&q=80"
+                        alt="Chocolate Waffle">
+                </div>
+                <div class="card-body">
+                    <div class="card-title">Chocolate Waffle</div>
+                    <div class="card-desc">Crispy waffle topped with chocolate sauce, ice cream, and nuts — pure
+                        indulgence.</div>
+                    <div class="card-footer">
+                        <span class="card-price">₹209</span>
+                        <!-- <button class="card-order" title="Order Now">+</button> -->
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- GALLERY -->
+    <section id="gallery">
+        <div class="gallery-header reveal">
+            <span class="section-label">The Experience</span>
+            <h2>Every Visit, a <em style="color:var(--gold); font-style:italic">Memory</em></h2>
+        </div>
+        <div class="gallery-grid">
+            <div class="gal-item">
+                <img src="https://www.keep-calm-and-eat-ice-cream.com/wp-content/uploads/2022/08/Ice-cream-sundae-hero-05.jpg"
+                    alt="Dessert spread">
+                <div class="gal-overlay"><span>Our Dessert World</span></div>
+            </div>
+            <div class="gal-item">
+                <img src="https://images.unsplash.com/photo-1572490122747-3968b75cc699?w=700&q=85" alt="Milkshake">
+                <div class="gal-overlay"><span>Premium Shakes</span></div>
+            </div>
+            <div class="gal-item">
+                <img src="https://images.unsplash.com/photo-1579954115545-a95591f28bfc?w=700&q=85"
+                    alt="Chocolate shake">
+                <div class="gal-overlay"><span>Chocolate Dreams</span></div>
+            </div>
+            <div class="gal-item">
+                <img src="https://hips.hearstapps.com/del.h-cdn.co/assets/15/24/1600x800/landscape-1434133241-milkshakes.jpg?resize=640:*"
+                    alt="Sundae">
+                <div class="gal-overlay"><span>Sundae Bliss</span></div>
+            </div>
+            <div class="gal-item">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQO2oWTgNr-CmdS-3Z87NUUSFkuWA4Y69LsBg&s"
+                    alt="Dessert close">
+                <div class="gal-overlay"><span>Detail & Craft</span></div>
+            </div>
+            <div class="gal-item">
+                <img src="https://itallianbox.com/wp-content/uploads/2025/06/kitkat.png" alt="Brownie">
+                <div class="gal-overlay"><span>Warm Brownies</span></div>
+            </div>
+            <div class="gal-item">
+                <img src="https://cookilicious.com/wp-content/uploads/2025/01/Brownie-Milkshake-Recipe-20-scaled.jpg"
+                    alt="Creamy Delights">
+                <div class="gal-overlay"><span>Creamy Delights</span></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- OFFER BANNER -->
+    <section id="offer">
+        <div class="offer-content reveal">
+            <p class="offer-eyebrow">✦ Limited Time Offer ✦</p>
+            <h2 class="offer-headline">Buy 1 <em>Get 1</em><br>Absolutely Free</h2>
+            <p class="offer-desc">Visit Shake Heaven and grab two shakes for the price of one. Share it with someone
+                special — or don't. We won't judge.</p>
+            <div class="offer-timer">
+                <div class="timer-box">
+                    <div class="timer-num" id="tHours">00</div>
+                    <div class="timer-label">Hours</div>
+                </div>
+                <div class="timer-box">
+                    <div class="timer-num" id="tMins">00</div>
+                    <div class="timer-label">Minutes</div>
+                </div>
+                <div class="timer-box">
+                    <div class="timer-num" id="tSecs">00</div>
+                    <div class="timer-label">Seconds</div>
+                </div>
+            </div>
+            <a href="tel:+919426372521" class="btn-primary" style="display:inline-block">Claim Offer Now 🎉</a>
+        </div>
+    </section>
+
+    <!-- REVIEWS -->
+    <section id="reviews">
+        <div class="reviews-header reveal">
+            <span class="section-label">Happy Customers</span>
+            <h2>They've Tasted <em style="color:var(--gold);font-style:italic">Heaven</em></h2>
+        </div>
+        <div class="reviews-grid">
+            <div class="review-card reveal" style="transition-delay:0.1s">
+                <div class="stars">★★★★★</div>
+                <p class="review-text">The Chocolate Overload shake is next level. I've been coming here every weekend.
+                    Nothing in Rajkot comes close!</p>
+                <div class="reviewer">
+                    <div class="reviewer-img">R</div>
+                    <div>
+                        <div class="reviewer-name">Riya Shah</div>
+                        <div class="reviewer-tag">Regular Customer · Rajkot</div>
+                    </div>
+                </div>
+            </div>
+            <div class="review-card reveal" style="transition-delay:0.2s">
+                <div class="stars">★★★★★</div>
+                <p class="review-text">Brought my friends here on a night out — the Oreo Blast at midnight was
+                    absolutely the move. Great vibes, great shakes!</p>
+                <div class="reviewer">
+                    <div class="reviewer-img">A</div>
+                    <div>
+                        <div class="reviewer-name">Arjun Mehta</div>
+                        <div class="reviewer-tag">Food Blogger · Rajkot</div>
+                    </div>
+                </div>
+            </div>
+            <div class="review-card reveal" style="transition-delay:0.3s">
+                <div class="stars">★★★★★</div>
+                <p class="review-text">The Brownie with Ice Cream is comfort food at its finest. Warm, gooey, cold on
+                    top — pure perfection. 10/10 every time.</p>
+                <div class="reviewer">
+                    <div class="reviewer-img">P</div>
+                    <div>
+                        <div class="reviewer-name">Priya Joshi</div>
+                        <div class="reviewer-tag">Dessert Enthusiast · Surat</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- LOCATION -->
+    <section id="location">
+        <div class="location-text reveal-left">
+            <span class="section-label">Find Us</span>
+            <h2>We're Right <em style="color:var(--gold)">Here</em><br>in Rajkot</h2>
+            <div class="location-items">
+                <div class="location-item">
+                    <div class="location-icon">📍</div>
+                    <div class="location-item-text">
+                        <strong>Address</strong>
+                        Shake Heaven, Dr Yagnik Rd, behind Swami Vivekanand Statue,<br>
+                        near 6 Ashram, Vidya Nagar, Rajkot, Gujarat 360001
+                    </div>
+                </div>
+                <div class="location-item">
+                    <div class="location-icon">📞</div>
+                    <div class="location-item-text">
+                        <strong>Phone</strong>
+                        <a href="tel:+919426372521" style="color:var(--gold);text-decoration:none">+91 94263 72521</a>
+                    </div>
+                </div>
+                <div class="location-item">
+                    <div class="location-icon">🕐</div>
+                    <div class="location-item-text">
+                        <strong>Opening Hours</strong>
+                        Open Daily · 11:30 AM – 12:00 Midnight
+                    </div>
+                </div>
+                <div class="location-item">
+                    <div class="location-icon">📸</div>
+                    <div class="location-item-text">
+                        <strong>Instagram</strong>
+                        <a href="https://instagram.com/shakeheavenrkt" target="_blank"
+                            style="color:var(--gold);text-decoration:none">@shakeheavenrkt</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Updated Directions Link -->
+            <a href="https://www.google.com/maps/dir/?api=1&destination=Shake+Heaven+Dr+Yagnik+Road+Rajkot"
+                target="_blank" class="btn-primary" style="display:inline-block">Get Directions →</a>
+        </div>
+
+        <div class="location-map reveal-right">
+            <img src="https://lh3.googleusercontent.com/p/AF1QipNjCfwjS7tM0ilxbT2F8N7oJAdu9GZQeqGL5ZCy=s1360-w1360-h1020-rw"
+                alt="Rajkot Location">
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-top">
+            <div class="footer-brand">
+                <span class="nav-logo">Shake<span>Heaven</span></span>
+                <p>Rajkot's most beloved dessert shop — serving rich, creamy shakes and indulgent treats since day one.
+                    Open daily till midnight because cravings don't sleep.</p>
+
+                <p style="margin-top:10px; font-size:14px; line-height:1.6;">
+                    📍 Shake Heaven, Dr Yagnik Rd, behind Swami Vivekanand Statue,<br>
+                    near 6 Ashram, Vidya Nagar, Rajkot, Gujarat 360001
+                </p>
+
+                <div class="footer-social">
+                    <a href="https://instagram.com/shakeheavenrkt" target="_blank" class="social-btn">📸</a>
+                    <a href="tel:+919426372521" class="social-btn">📞</a>
+
+                    <!-- Open in Google Maps -->
+                    <a href="https://www.google.com/maps/search/?api=1&query=Shake+Heaven+Dr+Yagnik+Road+Rajkot"
+                        target="_blank" class="social-btn">📍</a>
+
+                    <!-- Direct Navigation / Directions -->
+                    <a href="https://www.google.com/maps/dir/?api=1&destination=Shake+Heaven+Dr+Yagnik+Road+Rajkot"
+                        target="_blank" class="social-btn">🧭</a>
+                </div>
+            </div>
+
+            <div class="footer-col">
+                <h4>Menu</h4>
+                <ul>
+                    <li><a href="#menu">Shakes</a></li>
+                    <li><a href="#menu">Desserts</a></li>
+                    <li><a href="#menu">Cold Coffee</a></li>
+                    <li><a href="#menu">Sundaes</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Visit Us</h4>
+                <ul>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#gallery">Gallery</a></li>
+                    <li><a href="#offer">Offers</a></li>
+                    <li><a href="#location">Location</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>© 2025 Shake Heaven · Dr Yagnik Road, Rajkot</p>
+            <p>Made with 🍫 for dessert lovers</p>
+        </div>
+    </footer>
+
+
+    <script>
+        // Custom cursor
+        const cursor = document.getElementById('cursor');
+        const ring = document.getElementById('cursorRing');
+        document.addEventListener('mousemove', e => {
+            cursor.style.left = e.clientX + 'px';
+            cursor.style.top = e.clientY + 'px';
+            setTimeout(() => {
+                ring.style.left = e.clientX + 'px';
+                ring.style.top = e.clientY + 'px';
+            }, 80);
+        });
+        document.querySelectorAll('a,button,.menu-card,.gal-item').forEach(el => {
+            el.addEventListener('mouseenter', () => { cursor.style.width = '24px'; cursor.style.height = '24px'; ring.style.width = '60px'; ring.style.height = '60px'; });
+            el.addEventListener('mouseleave', () => { cursor.style.width = '14px'; cursor.style.height = '14px'; ring.style.width = '40px'; ring.style.height = '40px'; });
+        });
+
+        // Nav scroll
+        const nav = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            nav.classList.toggle('scrolled', window.scrollY > 50);
+        });
+
+        // Reveal on scroll
+        const revealEls = document.querySelectorAll('.reveal, .reveal-left, .reveal-right');
+        const obs = new IntersectionObserver((entries) => {
+            entries.forEach((e, i) => {
+                if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); }
+            });
+        }, { threshold: 0.12 });
+        revealEls.forEach(el => obs.observe(el));
+
+        // Menu filter
+        function filterMenu(cat) {
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            event.target.classList.add('active');
+            document.querySelectorAll('.menu-card').forEach(card => {
+                const cats = card.dataset.cat || '';
+                if (cat === 'all' || cats.includes(cat)) {
+                    card.style.display = '';
+                    setTimeout(() => card.style.opacity = '1', 10);
+                } else {
+                    card.style.opacity = '0';
+                    setTimeout(() => card.style.display = 'none', 300);
+                }
+            });
+        }
+
+        // Countdown timer
+        function updateTimer() {
+            const now = new Date();
+            const midnight = new Date();
+            midnight.setHours(24, 0, 0, 0);
+            const diff = midnight - now;
+            const h = Math.floor(diff / 3600000);
+            const m = Math.floor((diff % 3600000) / 60000);
+            const s = Math.floor((diff % 60000) / 1000);
+            document.getElementById('tHours').textContent = String(h).padStart(2, '0');
+            document.getElementById('tMins').textContent = String(m).padStart(2, '0');
+            document.getElementById('tSecs').textContent = String(s).padStart(2, '0');
+        }
+        updateTimer();
+        setInterval(updateTimer, 1000);
+
+        // Duplicate marquee
+        const track = document.getElementById('marqueeTrack');
+    </script>
+</body>
+
+</html>
